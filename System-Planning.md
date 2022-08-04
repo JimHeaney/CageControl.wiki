@@ -1,0 +1,99 @@
+# Core Controller
+
+The core controller is the heart of this project. It is what all other components connect to, and handles all high-level communication between different components as well as any communication to the 'outside world' (bracket software, other secondary systems, computers, etc.). 
+
+## High-Level Features & Requirements:
+
+Components should be chosen that are both hand-solderable and machine-assembled
+* Low volume of these will be needed, it may not be economical to send them off for assembly
+* Where possible, avoid leadless packages and very small passives
+* Where possible, use components from the JLC assembly library to allow for easy ordering of assembled boards
+* Boards should be single-sided and require no fancy features or considerations
+* The total number of discrete PCBs should be minimized to keep costs down (e.g. try to make the button box with 1 PCB instead of NHRL's 4)
+
+Use an embedded microcontroller for the core of the project
+* Must be something well-known in the hobbyist communities, well documented, and in stock
+* Needs a lot of serial peripheral interfaces for connecting to modules
+* ATSAMD21 is probably the best option
+
+External Communication to other systems via ethernet
+* achieved using RJ-45 and W5500 IC
+* will require an SPI bus
+
+Settings configured through a simple, universal interface
+* USB would be a nice one to use for this if it doesn't take up a SERCOM on the microcontroller
+* SD card is another good option for this since there already needs to be an SPI interface
+
+Interface to other modules through a standard connector
+* DE-9 or similar is the best choice for this
+* Send 12v to each module, let them self-regulate
+* have one pin act as an address, established by sending an analog voltage from the slave device using a resistor divider 
+* 2 pins used for communication via a differential pair implementation
+* Primary candidate for communications; RS485 (use MAX485 IC)
+
+Onboard debug display
+* Have a simple 7-seg display that can be used to show basic information for debugging and error correction
+
+Power distribution
+* All power enters the system through this module
+
+General I/O
+* Any unused pins on the microcontroller should be broken out to a standard connector as general I/O
+
+# Lights and Sounds Controller
+
+Originally, these settings were going to be part of the central controller. However, many events may not want such features so I've moved them to be their own module for now. This module will allow for control of in-cage lights, as well as the ability to trigger audio queues based on match state. From a practical standpoint, this may be a module that will be forced to breach the power requirements of the rest of the system. Designing the standard connector to be rated enough to handle running these lights will just drive up costs for other parts of the system. 
+
+Control in-cage lighting
+* Support 3x white lights with independent PWM dimming. 2-3A max per channel.
+* Support 6 channels of RGB with independent PWM dimming. 2-3A max per channel. 
+* Probably uses too many PWM pins for a single microcontroller to handle. Maybe worth looking into an LED engine of some sort, or an SPI PWM expander
+
+Sound output
+* Support the ability to play standard sounds based on cage events from an integrated SD card
+* Provide a standard, universal output (3.5mm or similar)
+* Include an amp for driving basic speakers
+* Must be controllable over SPI so another SECOM is not tied up
+* Look into the IC that Adafruit uses for their MP3 playback board to accomplish this.
+
+# Button Box
+
+The button boxes are the simplest component of the entire assembly. Each one should be composed of just a basic microcontroller, a button, and RGB lights.
+
+## High-Level Features & Requirements:
+
+Provide an interface button for competitors
+* This button is both the tapout and ready indicator
+* Use industrial control buttons that are resistant to vibrations and have a long, heavy actuation
+* If generic off-the-shelf buttons are used, add debounce circuitry
+* Preferably use integrated buttons without independent contact blocks to reduce size. 
+* Button should be large and prominent, but not easy to mis-press. 
+* Single button must be momentary. If using latching, 2 buttons are needed. 
+
+Provide a light-up indicator of the current status
+* Indicates color of the corner (red or blue side), if you are ready, and if you have tapped out
+* Can be achieved with a single RGB LED
+* Preferably a light-up button or similar instead
+
+Have a switch for changing which corner the button box expresses
+* Switch changes the resistor divider exposed to the DE-9
+* Switch is also read by the microcontroller to determine which color to show 
+* Switch is only read/used upon power-up, otherwise it is ignored by both the controller and the box's MCU.
+
+Considerations for mechanical systems
+* Box should be as small as possible; reduces interference with the event by obstructing the cage
+* Should have considerations for being mounted multiple ways, depending on cage design
+* Box should be invertible so that wires can come out top or bottom
+
+# Referee Controls
+
+The referee control is another simple component of the system that provides a handful of buttons to declare match state (tapout, knockout, start/stop match, etc.) as well as some diagnostic and system health information. To save a SERCOM port and make integration easier, this may be integrated into the central controller instead. This is especially viable now that lighting and sound control is its own board. Integration with the in-cage screen may be another viable option. 
+
+Buttons for match control;
+* Match Start
+* Match Stop
+* Red Tapout
+* Red Knockout
+* Blue Tapout
+* Blue Knockout
+
