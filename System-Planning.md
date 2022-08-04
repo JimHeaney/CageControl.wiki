@@ -44,14 +44,14 @@ General I/O
 
 ## Component Selection
 
-Microcontroller: ATSAMD21, identical to the one used by Arduino and Adafruit
-RS485 Transceiver: Maxim MAX485
-Connector: Generic DE-9
-Ethernet: Wiznet W5500
-USB: (Integrated Controller) plus USB-C Port
-Voltage Regulation: Texas Instruments TPS563201 (3A Max)
-Power Input: Pluggable Terminal Block
-Diagnostic Display Driver: 74HC595 
+* Microcontroller: ATSAMD21, identical to the one used by Arduino and Adafruit
+* RS485 Transceiver: Maxim MAX485
+* Connector: Generic DE-9
+* Ethernet: Wiznet W5500
+* USB: (Integrated Controller) plus USB-C Port
+* Voltage Regulation: Texas Instruments TPS563201 (3A Max)
+* Power Input: Pluggable Terminal Block
+* Diagnostic Display Driver: 74HC595 
 
 For components relating to driving the screens (if that is to be integrated with the controller directly) see the section about the in-cage screen below. 
 
