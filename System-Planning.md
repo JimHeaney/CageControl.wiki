@@ -1,6 +1,6 @@
 # Price Target
 
-The target price for an all-include system is less than $500, and the close to $300 I can get it, the better. The issue is that right now, the electronics market is still in complete disarray. For instance, I will probably use the ATSAMD21G for the first major version of this project, which can be found for $15 online. If I had my freedom to choose, though, I'd opt for an MIMXRT1062 (the microcontroller at the heart of a Teensy) instead. This'd allow for 8 modules instead of 5, as well as still provide the core with USB, SPI, and i2c functionality, in addition to a ton of other great features. All that, and it sells for $3. 
+The target price for an all-include system is less than $500, and the close to $300 I can get it, the better. The issue is that right now, the electronics market is still in complete disarray. For instance, I will probably use the ATSAMD21G for the first major version of this project, which can be found for $15 online. If I had my freedom to choose, though, I'd opt for an MIMXRT1062 (the microcontroller at the heart of a Teensy) instead. This'd allow for 8 modules instead of 5, and provide dozens of additional features and pins that the ATSAM doesn't have. All this, and it is only $3. 
 
 So, revision 1 may end up more expensive than potential future revisions. Who knows how long this price issue is going to last, though. 
 
