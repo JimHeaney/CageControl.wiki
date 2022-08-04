@@ -2,6 +2,8 @@
 
 The core controller is the heart of this project. It is what all other components connect to, and handles all high-level communication between different components as well as any communication to the 'outside world' (bracket software, other secondary systems, computers, etc.). 
 
+To save a SERCOM port, it may be worth considering integrating this component into another module on the cage. The two candidates in my mind are the in-cage screen, and the referee controls. While I imagine every event would run 1 of each of these modules, it is also possible they wouldn't if they already have their own implementation that they prefer. Therefore, I am leaning towards "integrating" it with the in-cage screen, but it is still a functionally independent module. The driver circuitry for the screen is then baked into the core controller, and the screen gets a unique raw-IO connector instead. This'd save on costs, allow for events to not use the screen, and also allow for the screens to be infinitely chained if you want one outside the cage and one inside, or perhaps one in each corner of the cage. The SERCOM no longer used for the screen can now be saved for further future expansion boards. 
+
 ## High-Level Features & Requirements:
 
 Components should be chosen that are both hand-solderable and machine-assembled
@@ -39,6 +41,20 @@ Power distribution
 
 General I/O
 * Any unused pins on the microcontroller should be broken out to a standard connector as general I/O
+
+## Component Selection
+
+Microcontroller: ATSAMD21, identical to the one used by Arduino and Adafruit
+RS485 Transceiver: Maxim MAX485
+Connector: Generic DE-9
+Ethernet: Wiznet W5500
+USB: (Integrated Controller) plus USB-C Port
+Voltage Regulation: Texas Instruments TPS563201 (3A Max)
+Power Input: Pluggable Terminal Block
+Diagnostic Display Driver: 74HC595 
+
+For components relating to driving the screens (if that is to be integrated with the controller directly) see the section about the in-cage screen below. 
+
 
 # Lights and Sounds Controller
 
@@ -87,7 +103,9 @@ Considerations for mechanical systems
 
 # Referee Controls
 
-The referee control is another simple component of the system that provides a handful of buttons to declare match state (tapout, knockout, start/stop match, etc.) as well as some diagnostic and system health information. To save a SERCOM port and make integration easier, this may be integrated into the central controller instead. This is especially viable now that lighting and sound control is its own board. Integration with the in-cage screen may be another viable option. 
+The referee control is another simple component of the system that provides a handful of buttons to declare match state (tapout, knockout, start/stop match, etc.) as well as some diagnostic and system health information.
+
+## High-Level Features & Requirements:
 
 Buttons for match control;
 * Match Start
@@ -96,4 +114,26 @@ Buttons for match control;
 * Red Knockout
 * Blue Tapout
 * Blue Knockout
+
+A small 7-segment display
+* shows match time as a secondary/backup in case the in-cage screen fails
+* if using Challonge or similar, it shows the fight number before the match starts
+
+Numerical Keypad
+* used to manually enter a match number to align with Challonge or similar
+
+1602LCD to show match information
+* If running a Challonge or similar match, this screen shows what competitor should be in what corner
+
+# In-Cage Screen
+
+The in-cage screen allows competitors to see the match clock at a glance. There's no other pressing information displayed inside the cage, everything else can be handled by accent lighting and verbal calls from the referee. 
+
+External Power Input
+* Depending on the screen size, expecting power to run through the DE9 may be too much
+* As a compromise, consider making it so that power is not passed beyond the first screen, just data. 
+
+Large 7-Segment Displays
+* 3 large, red, 7-segment displays are used inside the cage to show match time
+* Software dimmable to adjust for different lighting conditions
 
