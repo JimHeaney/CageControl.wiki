@@ -67,7 +67,7 @@ General I/O
 * USB: (Integrated Controller) plus USB-C Port
 * Voltage Regulation: Texas Instruments TPS563201 (3A Max)
 * Power Input: Pluggable Terminal Block
-* Diagnostic Display Driver: 74HC595 
+* Diagnostic Display Driver: 74HC595 + Independent Segments
 
 For components relating to driving the screens (if that is to be integrated with the controller directly) see the section about the in-cage screen below. 
 
@@ -87,6 +87,7 @@ Sound output
 * Include an amp for driving basic speakers
 * Must be controllable over SPI so another SECOM is not tied up
 * Look into the IC that Adafruit uses for their MP3 playback board to accomplish this.
+    * Either the VS1000 (Trigger IC, USB loaded) or the VS1053B (SPI IC, SD loaded)
 
 # Module: Button Box
 
