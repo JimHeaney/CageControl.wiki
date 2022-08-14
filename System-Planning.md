@@ -1,6 +1,6 @@
 # Price Target
 
-The target price for an all-include system is less than $500, and the close to $300 I can get it, the better. The issue is that right now, the electronics market is still in complete disarray. For instance, I will probably use the ATSAMD21G for the first major version of this project, which can be found for $15 online. If I had my freedom to choose, though, I'd opt for an MIMXRT1062 (the microcontroller at the heart of a Teensy) instead. This'd allow for 8 modules instead of 4-5, and provide dozens of additional features and pins that the ATSAM doesn't have. All this, and it is only $3. 
+The target price for an all-include system is less than $500, and the close to $300 I can get it, the better. The issue is that right now, the electronics market is still in complete disarray. For instance, I will probably use the ATSAMD21G for the first major version of this project, which can be found for $15 online. If I had my freedom to choose, though, I'd opt for an MIMXRT1062 (the microcontroller at the heart of a Teensy) instead. This'd allow for dozens of better features and faster implementation while costing $12 less than the ATSAM. 
 
 So, revision 1 may end up more expensive than potential future revisions. Who knows how long this price issue is going to last, though. 
 
@@ -8,17 +8,12 @@ So, revision 1 may end up more expensive than potential future revisions. Who kn
 
 All modules will connect to the central controller with a standard connection. These connectors should be position-agnostic, so whatever wiring orientation is most convenient based on the physical cage can be implemented. The connectors will need to carry a serial data connection of some sort, in addition to power.
 
-My original thought when brainstorming was to use RS485 to connect all the modules. It is cheap and easy to implement and provides plenty of interference tolerance for long wire runs. The issue, however, is the limited number of hardware serial peripherals on most microcontrollers. (most easy implementations of) RS485 are 1:1 communication standards, so I'd need 1 RS485 IC for each module talking to the host, and each of those needs to connect to 1 UART port on the microcontroller. Many low-cost microcontrollers only have 1 UART interface, and it is extremely rare to see microcontrollers at the hobbyist level with more than 6-8. Normally the solution for this is to make more serial interfaces using a software serial implementation, but in such a timing-critical application like this, I don't want to introduce too much blocking code. 
-
-So, there are 3 easy ways to go about this that I see. The first is to say screw it, optimize the crap out of the data packet size going between modules, and just deal with the minor delay introduced by software serial. Software serial would easily work at 9600 baud, so keeping messages between devices to under 32 bytes would limit the delay to around 3 milliseconds at worst. The second option is to just limit the number of modules to be equal to or less than the number of hardware serial ports on the microcontroller selected. If I have to go with the SAMD21 (see above section on pricing for the downsides), I would have to limit the number of modules to just 6, maybe less if I need to use i2C or SPI (which is likely), since they share pins. The third option I've toyed with is something I'm nicknaming SP485. Basically, it'd operate the entire system as a shared bus for all RS485 connections, and then the microcontroller would use a Slave Select pin, as you would in SPI, to signify who it is trying to talk to. With a Maxim MAX485 IC (the likely candidate for 485 implementations), this'd allow for over 100 modules on the system, while only using 1 hardware serial interface on the main microcontroller. 
-
-Between these 3 implementations, the most straightforward approach is just to limit the number of modules on a cage. If I integrate the controller into another device on the cage, that'd leave just 3 critical devices that need to be interfaced with the central controller, out of a realistic 5 that the ATSAM can support. That'd leave 2 spots for expansion (lights+sound controller, and something else in the future?). I cannot think of a ton of other devices I'd be implementing for this system so leaving just 1 expansion does not seem like the end of the world. Plus worst-case scenario, I can always use that 1 expansion for an expansion handler, that just reads the state of things from the central controller and relays that to 5 new serial interfaces. 
+I've settled on using RS485 modbus for the communication standard for this project. My original idea was to do a 1:1 RS485 connection for each device to the master, but as the list of potential modules grew, this seemed less and less feasible.
 
 # Module: Core Controller
 
 The core controller is the heart of this project. It is what all other components connect to, and handles all high-level communication between different components as well as any communication to the 'outside world' (bracket software, other secondary systems, computers, etc.). 
 
-To save a SERCOM port, it may be worth considering integrating this component into another module on the cage. The two candidates in my mind are the in-cage screen, and the referee controls. While I imagine every event would run 1 of each of these modules, it is also possible they wouldn't if they already have their own implementation that they prefer. Therefore, I am leaning towards "integrating" it with the in-cage screen, but it is still a functionally independent module. The driver circuitry for the screen is then baked into the core controller, and the screen gets a unique raw-IO connector instead. This'd save on costs, allow for events to not use the screen, and also allow for the screens to be infinitely chained if you want one outside the cage and one inside, or perhaps one in each corner of the cage. The SERCOM no longer used for the screen can now be saved for further future expansion boards. 
 
 ## High-Level Features & Requirements:
 
@@ -75,6 +70,8 @@ For components relating to driving the screens (if that is to be integrated with
 # Module: Lights and Sounds Controller
 
 Originally, these settings were going to be part of the central controller. However, many events may not want such features so I've moved them to be their own module for now. This module will allow for control of in-cage lights, as well as the ability to trigger audio queues based on match state. From a practical standpoint, this may be a module that will be forced to breach the power requirements of the rest of the system. Designing the standard connector to be rated enough to handle running these lights will just drive up costs for other parts of the system. 
+
+Update 8-14-2022: I've decided to split lights and sounds into 2 modules, since the sounds module has ended up being more involved/expensive than I expected. In addition, the change to modbus now means there are no restrictions on how many modules I add. 
 
 Control in-cage lighting
 * Support 3x white lights with independent PWM dimming. 2-3A max per channel.
