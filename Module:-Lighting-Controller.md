@@ -6,4 +6,8 @@ The Lighting Controller allows for RGB and white lights to be installed in and o
 
 The 
 
+# Development Status
+
+The Lighting Controller's hardware design is complete, and the test units will be ordered as part of the Generation 1 testing. 
+
 # Images
