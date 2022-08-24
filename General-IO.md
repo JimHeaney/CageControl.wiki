@@ -10,5 +10,9 @@ The module itself does not do any logical interpretation of the match state. The
 
 The General IO module is enclosed in a simple 3D printed case with a translucent top, to allow the LEDs to shine through. The two halves of the case are secured with 2 bolts that go through the PCB. These bolts are then captured by nuts embedded in the bottom case. To rigidly mount the General IO module somewhere, longer bolts can be used that'd expose threads out of the bottom of the case. All connections to the General IO board (with the exception of the barrel jack) are mechanically keyed, dual-screw-locking connections.
 
+# Development Status
+
+The General IO board's hardware design is complete as of August 2022, and will be tested as part of the first batch of modules ordered. 
+
 # Images
 ![image](https://user-images.githubusercontent.com/20119374/186443486-09d2af43-6342-4b3f-95b5-05cb708fe381.png)
