@@ -16,4 +16,10 @@ Mechanically, the Sound Controller is enclosed in a 2-piece 3D printed enclosure
 
 # Development Status
 
+The Sound Controller board's hardware design is complete as of August 2022, and will be tested as part of the first batch of modules ordered.
+
 # Images
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/20119374/186504691-6b4e425a-7073-414d-b9ef-bfd09c8797b6.png">
+</p
