@@ -8,6 +8,8 @@ Module: Button Box - Information regarding the Button Box module.
 
 Module: General IO - Information regarding the General IO module.
 
+Module: Lighting Controller - Information regarding the Lighting Controller
+
 Module: Sound Controller - Information regarding the Sound Controller module.
 
 Overview - A summary of the goals and high-level strategy of Cage Control.
