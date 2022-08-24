@@ -15,4 +15,8 @@ The General IO module is enclosed in a simple 3D printed case with a translucent
 The General IO board's hardware design is complete as of August 2022, and will be tested as part of the first batch of modules ordered. 
 
 # Images
-![image](https://user-images.githubusercontent.com/20119374/186443486-09d2af43-6342-4b3f-95b5-05cb708fe381.png)
+
+<p align="center">
+  <img width="444" src="https://user-images.githubusercontent.com/20119374/186495337-7d43619b-4ad2-4070-bdc6-22d370d08269.png">
+  <img width="444" src="https://user-images.githubusercontent.com/20119374/186495340-f2c27598-1f81-4fc9-a318-a76590c8b0e2.png">
+</p
